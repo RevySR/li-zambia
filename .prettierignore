@@ -1,0 +1,6 @@
+dist/
+node_modules/
+package-lock.json
+public/
+# 设计令牌与组件样式刻意保持单行紧凑写法
+src/style.css
