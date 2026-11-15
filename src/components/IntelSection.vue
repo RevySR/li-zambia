@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { repositories, stats } from '../data/content'
+import { profileMeta, repositories, stats } from '../data/content'
 </script>
 
 <template>
@@ -14,21 +14,28 @@ import { repositories, stats } from '../data/content'
     <dl class="stats">
       <div v-for="stat in stats" :key="stat.label">
         <dt>{{ stat.label }}</dt>
-        <dd>{{ stat.value }}<small>{{ stat.note }}</small></dd>
+        <dd>
+          {{ stat.value }}<small>{{ stat.note }}</small>
+        </dd>
       </div>
     </dl>
 
     <div class="repos">
       <article v-for="repo in repositories" :key="repo.name" class="repo-card">
-        <h3><a :href="repo.url" target="_blank" rel="noopener">{{ repo.name }}</a></h3>
+        <h3>
+          <a :href="repo.url" target="_blank" rel="noopener">{{ repo.name }}</a>
+        </h3>
         <p>{{ repo.description }}</p>
         <p class="meta">{{ repo.meta }}</p>
       </article>
     </div>
 
     <p class="source-note">
-      <img src="/assets/li-chief.jpg" alt="GitHub 头像" width="44" height="44" loading="lazy" decoding="async">
-      <span>数据核对时间 2026-10-25 · 来源 github.com/shiptux 公开页面</span>
+      <picture>
+        <source srcset="/assets/li-chief.webp" type="image/webp" />
+        <img src="/assets/li-chief.jpg" alt="GitHub 头像" width="44" height="44" loading="lazy" decoding="async" />
+      </picture>
+      <span>数据核对时间 {{ profileMeta.verifiedDate }} · 来源 github.com/shiptux 公开页面</span>
     </p>
   </section>
 </template>

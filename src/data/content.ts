@@ -1,8 +1,21 @@
+export const profileMeta = {
+  handle: '@shiptux',
+  githubUrl: 'https://github.com/shiptux',
+  location: '银河系',
+  locationRaw: 'Milky Way galaxy',
+  azerothRole: '艾泽拉斯 · 80 级赞达拉巨魔惩戒骑',
+  publicRepos: '35',
+  followers: '63',
+  following: '119',
+  verifiedDate: '2026-11-16',
+  verifiedMonth: '2026-11',
+} as const
+
 export const stats = [
-  { label: '公开仓库', value: '34', note: '覆盖 FlagOS、RISC-V、内核与系统移植' },
-  { label: '关注者', value: '64', note: '不多，但都是真人' },
-  { label: '关注中', value: '119', note: '从 0 到 119，终于开始回头了' },
-  { label: '常驻地', value: '银河系', note: '主页写着 Milky Way galaxy' },
+  { label: '公开仓库', value: profileMeta.publicRepos, note: '覆盖 FlagOS、RISC-V、内核与系统移植' },
+  { label: '关注者', value: profileMeta.followers, note: '不多，但都是真人' },
+  { label: '关注中', value: profileMeta.following, note: '从 0 到 119，终于开始回头了' },
+  { label: '常驻地', value: profileMeta.location, note: `主页写着 ${profileMeta.locationRaw}` },
 ]
 
 export const repositories = [
@@ -15,7 +28,7 @@ export const repositories = [
   {
     name: 'FlagTree',
     url: 'https://github.com/shiptux/FlagTree',
-    description: '支持多种 AI 芯片后端的统一编译器，FlagOS 工具链的新战线。',
+    description: '支持多种 AI 芯片后端的统一编译器（近期还衍生出 flagtree-cpu 与 libtriton_jit 等工具链仓库）。',
     meta: '编译器 · C++ · Fork',
   },
   {
@@ -64,9 +77,19 @@ export const coronationJumps = [
 
 export const riteSteps = [
   { target: 18, title: '击鼓三通', tag: '01 · 18%', description: '鼓是一把 87 键机械键盘，敲三下，键帽是青轴。' },
-  { target: 42, title: '授杖', tag: '02 · 42%', description: '接过权杖：一根 USB-C 铜线缠的杖，顶端镶 87 键机械键盘。' },
+  {
+    target: 42,
+    title: '授杖',
+    tag: '02 · 42%',
+    description: '接过权杖：一根 USB-C 铜线缠的杖，顶端镶 87 键机械键盘。',
+  },
   { target: 68, title: '加冕', tag: '03 · 68%', description: '戴上铜带省黄金圣冠，冠底铭刻 RISC-V · 721。' },
-  { target: 82, title: '宣誓与开翼', tag: '04 · 82%', description: '背后展开铜鹰征伐之翼，誓词只有一句：I will review your pull request.' },
+  {
+    target: 82,
+    title: '宣誓与开翼',
+    tag: '04 · 82%',
+    description: '背后展开铜鹰征伐之翼，誓词只有一句：I will review your pull request.',
+  },
   { target: 90, title: '设宴', tag: '05 · 90%', description: 'Nshima（西玛）管饱，配可乐，来宾自带筷子或手。' },
   { target: 96, title: '合影', tag: '06 · 96%', description: '全员开摄像头，时区按 UTC+2 算，北京时间晚上八点。' },
   { target: 100, title: '礼成 · 隐修院印章满载爆发', tag: '100%', final: true },
