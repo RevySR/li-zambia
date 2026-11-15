@@ -21,18 +21,12 @@ const emit = defineEmits<{ change: [mode: PageMode] }>()
         <a href="#quote">原话</a>
       </nav>
       <div class="switch" role="group" aria-label="切换头衔">
-        <button
-          type="button"
-          class="mode-btn"
-          :aria-pressed="mode === 'minister'"
-          @click="emit('change', 'minister')"
-        >部长模式</button>
-        <button
-          type="button"
-          class="mode-btn"
-          :aria-pressed="mode === 'chief'"
-          @click="emit('change', 'chief')"
-        >酋长模式</button>
+        <button type="button" class="mode-btn" :aria-pressed="mode === 'minister'" @click="emit('change', 'minister')">
+          部长模式
+        </button>
+        <button type="button" class="mode-btn" :aria-pressed="mode === 'chief'" @click="emit('change', 'chief')">
+          酋长模式
+        </button>
       </div>
     </div>
   </header>

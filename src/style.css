@@ -34,7 +34,7 @@ html {
   --f-display: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
   --f-body: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --f-latin: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-latin: "Archivo Variable", "Archivo", "Helvetica Neue", Arial, sans-serif;
   --fs-hero: clamp(3.6rem, 15vw, 9.5rem);
   --fs-h2: clamp(1.55rem, 4.2vw, 2.5rem);
   --fs-h3: 1.06rem;
@@ -106,6 +106,10 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: var(--copper); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--copper-deep); }
 :focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; border-radius: 2px; }
+.skip-link { position: fixed; left: 12px; top: 12px; z-index: 30; padding: 8px 14px; border-radius: 999px; background: var(--copper); color: var(--on-accent); font: 500 .82rem/1 var(--f-body); text-decoration: none; transform: translateY(-200%); transition: transform .15s ease; }
+:root[data-mode="minister"] .skip-link { background: var(--green); }
+.skip-link:focus-visible, .skip-link:hover { color: var(--on-accent); }
+.skip-link:focus-visible { transform: translateY(0); }
 p { margin: 0; text-wrap: pretty; }
 h1, h2, h3 { margin: 0; font-weight: 900; text-wrap: balance; line-height: 1.15; }
 hr { border: 0; border-top: 1px solid var(--line-soft); margin: 0; }
@@ -136,10 +140,11 @@ body::before {
 .rail .s2 { background: var(--flag-black); }
 .rail .s3 { background: var(--flag-orange); }
 #page { max-width: 1120px; margin-inline: auto; padding-left: var(--rail); }
-#page[data-mode="chief"] { --accent: var(--copper); --accent-wash: var(--copper-wash); }
-#page[data-mode="minister"] { --accent: var(--green); --accent-wash: var(--green-wash); }
-#page[data-mode="chief"] .only-minister { display: none; }
-#page[data-mode="minister"] .only-chief { display: none; }
+/* 头衔挂在 <html data-mode> 上：内联脚本在水合前即可写入，避免部长模式首帧闪烁 */
+#page { --accent: var(--copper); --accent-wash: var(--copper-wash); }
+:root[data-mode="minister"] #page { --accent: var(--green); --accent-wash: var(--green-wash); }
+:root:not([data-mode="minister"]) .only-minister { display: none; }
+:root[data-mode="minister"] .only-chief { display: none; }
 
 /* 顶栏 */
 .bar {
@@ -354,6 +359,7 @@ h2 { font-family: var(--f-display); font-size: var(--fs-h2); letter-spacing: -.0
 .repo-card p { font-size: .92rem; color: var(--fg-soft); }
 .repo-card .meta { margin-top: .7rem; font: 400 var(--fs-mono)/1.4 var(--f-mono); letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
 .source-note { margin-top: 1.2rem; display: flex; align-items: center; gap: 12px; font: 400 var(--fs-mono)/1.7 var(--f-mono); color: var(--muted); letter-spacing: .04em; }
+.source-note picture { flex: none; }
 .source-note img { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); flex: none; }
 
 /* 任命状 */

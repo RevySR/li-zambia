@@ -1,11 +1,19 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, ref } from 'vue'
+import { useTimeoutFn } from '@vueuse/core'
+import { nextTick, ref } from 'vue'
 
 const emit = defineEmits<{ stamp: [] }>()
 const seal = ref<HTMLButtonElement | null>(null)
 const rotation = ref('-6deg')
 const stamping = ref(false)
-let timer: ReturnType<typeof setTimeout> | undefined
+
+const { start: resetStamping } = useTimeoutFn(
+  () => {
+    stamping.value = false
+  },
+  360,
+  { immediate: false },
+)
 
 async function stamp() {
   rotation.value = `${(-11 + Math.random() * 10).toFixed(1)}deg`
@@ -15,11 +23,8 @@ async function stamp() {
   void seal.value.offsetWidth
   stamping.value = true
   emit('stamp')
-  clearTimeout(timer)
-  timer = setTimeout(() => { stamping.value = false }, 360)
+  resetStamping()
 }
-
-onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
 <template>

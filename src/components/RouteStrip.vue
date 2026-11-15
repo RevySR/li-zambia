@@ -1,32 +1,36 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { useIntervalFn } from '@vueuse/core'
+import { onMounted, ref } from 'vue'
 
 const clockCn = ref('--:--:--')
 const clockZm = ref('--:--:--')
-let timer: ReturnType<typeof setInterval> | undefined
 
-function pad2(value: number): string {
-  return String(value).padStart(2, '0')
+function createClockFormatter(timeZone: string) {
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  })
 }
 
-function timeAtOffset(offsetHours: number): string {
-  const now = new Date()
-  const utcMs = now.getTime() + now.getTimezoneOffset() * 60_000
-  const local = new Date(utcMs + offsetHours * 3_600_000)
-  return `${pad2(local.getHours())}:${pad2(local.getMinutes())}:${pad2(local.getSeconds())}`
-}
+const cnClockFormatter = createClockFormatter('Asia/Shanghai')
+const zmClockFormatter = createClockFormatter('Africa/Lusaka')
 
 function updateClocks() {
-  clockCn.value = timeAtOffset(8)
-  clockZm.value = timeAtOffset(2)
+  const now = new Date()
+  clockCn.value = cnClockFormatter.format(now)
+  clockZm.value = zmClockFormatter.format(now)
 }
 
-onMounted(() => {
-  updateClocks()
-  timer = setInterval(updateClocks, 1000)
+// 保持 SSR 输出占位符，待客户端挂载后再激活实时走时，避免水合不一致。
+const { resume } = useIntervalFn(updateClocks, 1000, {
+  immediate: false,
+  immediateCallback: true,
 })
 
-onBeforeUnmount(() => clearInterval(timer))
+onMounted(resume)
 </script>
 
 <template>
@@ -48,23 +52,53 @@ onBeforeUnmount(() => clearInterval(timer))
       <path d="M 70 118 C 280 20, 620 20, 830 118" fill="none" stroke="var(--line)" stroke-width="2" />
       <path class="dash" d="M 70 118 C 280 20, 620 20, 830 118" fill="none" stroke="url(#routeGrad)" stroke-width="3" />
       <circle cx="315" cy="52" r="3.5" fill="var(--muted)" />
-      <text x="315" y="38" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="11">印度洋航段</text>
+      <text
+        x="315"
+        y="38"
+        text-anchor="middle"
+        fill="var(--muted)"
+        font-family="IBM Plex Mono, monospace"
+        font-size="11"
+      >
+        印度洋航段
+      </text>
       <circle cx="585" cy="52" r="3.5" fill="var(--muted)" />
-      <text x="585" y="38" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace" font-size="11">东非大裂谷</text>
+      <text
+        x="585"
+        y="38"
+        text-anchor="middle"
+        fill="var(--muted)"
+        font-family="IBM Plex Mono, monospace"
+        font-size="11"
+      >
+        东非大裂谷
+      </text>
       <circle cx="70" cy="118" r="8" fill="var(--flag-red)" />
       <circle cx="70" cy="118" r="14" fill="none" stroke="var(--flag-red)" stroke-opacity=".35" stroke-width="1.5" />
       <circle cx="830" cy="118" r="8" fill="var(--flag-orange)" />
-      <circle cx="830" cy="118" r="14" fill="none" stroke="var(--flag-orange)" stroke-opacity=".45" stroke-width="1.5" />
+      <circle
+        cx="830"
+        cy="118"
+        r="14"
+        fill="none"
+        stroke="var(--flag-orange)"
+        stroke-opacity=".45"
+        stroke-width="1.5"
+      />
       <g class="plane-group"><path d="M12 0 L-8 -7 L-4 0 L-8 7 Z" fill="var(--accent)" /></g>
     </svg>
     <dl class="grid3">
       <div>
         <dt>出发 · ORIGIN</dt>
-        <dd>北京 · <b>UTC+8</b> <span class="clock">{{ clockCn }}</span></dd>
+        <dd>
+          北京 · <b>UTC+8</b> <span class="clock">{{ clockCn }}</span>
+        </dd>
       </div>
       <div>
         <dt>抵达 · DESTINATION</dt>
-        <dd>卢萨卡 Lusaka · <b>UTC+2</b> <span class="clock">{{ clockZm }}</span></dd>
+        <dd>
+          卢萨卡 Lusaka · <b>UTC+2</b> <span class="clock">{{ clockZm }}</span>
+        </dd>
       </div>
       <div>
         <dt>落地须知 · BRIEFING</dt>
